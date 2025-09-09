@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Progresso - Project Evaluation System for students and faculty">
+    <title>Progresso - Project Evaluation System</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Progresso</div>
+            <div class="auth-section">
+                <button id="logoutBtn" class="btn-danger" style="display: none;" aria-label="Logout">Logout</button>
+            </div>
+        </header>
+
+        <div id="loginPage">
+            <div class="login-container">
+                <h2>Login to Progresso</h2>
+                <div id="loginAlert" class="alert alert-error" aria-live="polite"></div>
+                <form id="loginForm" aria-label="Login form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Login as</label>
+                        <select id="role" class="form-control">
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="studentDashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Student Dashboard</h2>
+                <span>Welcome, <span id="studentName">Student</span></span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Project Overview</div>
+                <div id="projectOverview">
+                    <div id="projectLoading" class="loading">Loading project details...</div>
+                    <p><strong>Project Title:</strong> <span id="projectTitle">Loading...</span></p>
+                    <p><strong>Course:</strong> <span id="projectCourse">Loading...</span></p>
+                    <p><strong>Supervisor:</strong> <span id="projectSupervisor">Loading...</span></p>
+                    <p><strong>Overall Progress:</strong></p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p><strong>Current Grade:</strong> <span id="overallGrade">Loading...</span></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Project Tasks</div>
+                <div id="tasksLoading" class="loading">Loading tasks...</div>
+                <table id="tasksTable">
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Marks</th>
+                            <th>Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Tasks will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="facultyDashboard" class="dashboard">
+            <div class="dashboard-header">
+                <h2>Faculty Dashboard</h2>
+                <span>Welcome, <span id="facultyName">Professor</span></span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Students Overview</div>
+                <div id="studentsLoading" class="loading">Loading students...</div>
+                <div id="studentsOverview" class="student-grid">
+                    <!-- Student cards will be populated here -->
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Projects Management</div>
+                <div id="projectsLoading" class="loading">Loading projects...</div>
+                <div id="projectsList" class="faculty-grid">
+                    <!-- Project cards will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

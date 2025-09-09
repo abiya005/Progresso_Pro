@@ -1,0 +1,20 @@
+{
+  "name": "progresso",
+  "version": "1.0.0",
+  "description": "Project evaluation system for students and faculty",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "init-db": "node init-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "sqlite3": "^5.1.7"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
